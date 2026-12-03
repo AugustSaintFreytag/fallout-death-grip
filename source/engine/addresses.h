@@ -47,7 +47,7 @@ namespace sdg::engine {
 	// void __thiscall Actor::TryDropWeapon(). Drops the equipped weapon at the weapon node and fires OnDrop. (SO; EXE: ret)
 	constexpr std::uintptr_t kActor_TryDropWeapon = 0x89F580;
 
-	// Call to Actor::TryDropWeapon in Actor::Kill (0x89D8B0). (EXE)
+	// Call to Actor::TryDropWeapon in Actor::Kill (0x89D900). (EXE)
 	constexpr std::uintptr_t kKill_TryDropWeaponCall = 0x89F1FC;
 
 	// Call to Actor::IsWeaponOut in Actor::TryDropWeapon. Stewie Tweaks also redirects it. (ST; EXE)
