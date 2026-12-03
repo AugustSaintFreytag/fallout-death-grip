@@ -84,7 +84,6 @@ namespace sdg::engine {
 	constexpr std::uintptr_t kActor_BaseProcess = 0x68;  // BaseProcess* (JIP)
 	constexpr std::uintptr_t kActor_LifeState = 0x108;  // UInt32, 1 = dying, 2 = dead (JIP)
 	constexpr std::uintptr_t kActorVtbl_GetProjectileNode = 0x20C;  // NiNode* __thiscall() (JIP; EXE)
-	constexpr std::uintptr_t kActorVtbl_IsInCombat = 0x274;  // bool __thiscall(bool notSearching) (JIP, ID)
 	constexpr std::uintptr_t kActorVtbl_GetBipedAnim = 0x1E8;  // BipedAnim* __thiscall(), Character only (JIP; EXE)
 
 	constexpr std::uint32_t kLifeState_Dying = 1;

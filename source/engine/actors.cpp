@@ -23,12 +23,6 @@ namespace sdg::engine {
 		return lifeState == kLifeState_Dying || lifeState == kLifeState_Dead;
 	}
 
-	bool IsInCombat(void* actor) {
-		using IsInCombatFn = bool(__thiscall*)(void* actor, bool notSearching);
-
-		return mem::VirtualFunction<IsInCombatFn>(actor, kActorVtbl_IsInCombat)(actor, false);
-	}
-
 	void* GetProcess(void* actor) {
 		return Field<void*>(actor, kActor_BaseProcess);
 	}
