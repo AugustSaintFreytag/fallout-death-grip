@@ -2,7 +2,8 @@
 
 namespace sdg::grip {
 
-	void TrackMuzzleFlash(void* actor);
+
+	bool TrackMuzzleFlash(void* actor);
 
 	void UpdateMuzzleFlashes();
 
