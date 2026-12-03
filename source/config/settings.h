@@ -43,9 +43,6 @@ namespace sdg::config {
 		// Chance for an actor to fire a weapon in a death grip, 0-100.
 		float chance = 35.0f;
 
-		// Prevents death grip firing when actor was not in combat at time of death.
-		bool combatOnly = true;
-
 		// Minimum time after death to start firing when death gripping, in seconds.
 		float minFirstShotDelay = 0.05f;
 
