@@ -16,8 +16,7 @@ namespace sdg::grip {
 
 		constexpr float kRadiansPerDegree = std::numbers::pi_v<float> / 180.0f;
 
-		// Local axis of a weapon's ProjectileNode that points out of the barrel: +Y (0-2 = X, Y, Z).
-		// Confirmed in game on 2026-11-02.
+		// Local +Y axis of weapon ProjectileNode, pointing out of barrel.
 		constexpr int kBarrelAxis = 1;
 
 		Vector3 GetBarrelDirection(void* projectileNode) {

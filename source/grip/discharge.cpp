@@ -29,8 +29,9 @@ namespace sdg::grip {
 			return std::clamp(1.0f / fireRate, kMinInterval, kMaxInterval);
 		}
 
-		// Decides whether a gripped gun fires and returns the reason for the log.
-		bool RollDischarge(bool wasInCombat, const char*& decision) {
+		// Rolls whether a gripped gun fires.
+		// Returns true if gun fires, with decision set to outcome of roll.
+		bool RollDischarge(const char*& decision) {
 			const config::Settings& settings = config::Get();
 
 			if (settings.debug.forceDischarge) {
@@ -39,16 +40,15 @@ namespace sdg::grip {
 				return true;
 			}
 
-			if (settings.discharge.combatOnly && !wasInCombat) {
-				decision = "not in combat";
+			if (!random::RollChance(settings.discharge.chance)) {
+				decision = "chance failed";
 
 				return false;
 			}
 
-			const bool chancePassed = random::RollChance(settings.discharge.chance);
-			decision = chancePassed ? "chance passed" : "chance failed";
+			decision = "chance passed";
 
-			return chancePassed;
+			return true;
 		}
 
 	}
@@ -57,11 +57,11 @@ namespace sdg::grip {
 	// Returns a plan without shots if the roll fails.
 	//
 	// Thread: Main
-	Discharge PlanDischarge(void* weapon, bool wasInCombat) {
+	Discharge PlanDischarge(void* weapon) {
 		const config::DischargeSettings& settings = config::Get().discharge;
 		Discharge discharge;
 
-		if (!RollDischarge(wasInCombat, discharge.decision)) {
+		if (!RollDischarge(discharge.decision)) {
 			return discharge;
 		}
 

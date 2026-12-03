@@ -4,7 +4,6 @@ namespace sdg::engine {
 
 	bool IsActor(void* reference);
 	bool IsDead(void* actor);
-	bool IsInCombat(void* actor);
 
 	void* GetProcess(void* actor);
 	bool HasHighProcess(void* actor);

@@ -7,9 +7,9 @@ namespace sdg::grip {
 		int numberOfShots = 0;
 		float firstShotTime = 0.0f;
 		float interval = 0.0f;
-		const char* decision = "";  // Why the gun fires or not, for the log
+		const char* decision = "";  // Outcome of discharge roll
 	};
 
-	Discharge PlanDischarge(void* weapon, bool wasInCombat);
+	Discharge PlanDischarge(void* weapon);
 
 }

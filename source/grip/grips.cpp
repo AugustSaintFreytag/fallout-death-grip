@@ -74,11 +74,10 @@ namespace sdg::grip {
 			grip.actorId = engine::GetFormID(actor);
 			grip.weapon = weapon;
 			grip.holdDuration = RollHoldDuration();
-			const bool wasInCombat = engine::IsInCombat(actor);
-			grip.discharge = PlanDischarge(weapon, wasInCombat);
+			grip.discharge = PlanDischarge(weapon);
 
 			if (config::IsGripLoggingEnabled()) {
-				SDG_LOG("Death %08X: Grip on weapon %08X for %.2f s, %d shots from %.2f s every %.3f s (automatic %d, fire rate %.2f, in combat %d, %s).", grip.actorId, engine::GetFormID(weapon), grip.holdDuration, grip.discharge.numberOfShots, grip.discharge.firstShotTime, grip.discharge.interval, engine::IsAutomatic(weapon), engine::GetFireRate(weapon), wasInCombat, grip.discharge.decision);
+				SDG_LOG("Death %08X: Grip on weapon %08X for %.2f s, %d shots from %.2f s every %.3f s (automatic %d, fire rate %.2f, %s).", grip.actorId, engine::GetFormID(weapon), grip.holdDuration, grip.discharge.numberOfShots, grip.discharge.firstShotTime, grip.discharge.interval, engine::IsAutomatic(weapon), engine::GetFireRate(weapon), grip.discharge.decision);
 			}
 
 			return grip;
