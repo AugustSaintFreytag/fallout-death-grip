@@ -58,6 +58,16 @@ namespace sdg::grip {
 
 	}
 
+	// Clears leftover cooldown of an actor's muzzle flash.
+	//
+	// Thread: Main
+	void ReadyMuzzleFlash(void* actor) {
+		void* muzzleFlash = engine::GetMuzzleFlash(actor);
+
+		if (muzzleFlash && !engine::IsMuzzleFlashOn(muzzleFlash) && engine::GetMuzzleFlashClock(muzzleFlash) > 0.0f) {
+			engine::SetMuzzleFlashClock(muzzleFlash, 0.0f);
+		}
+	}
 
 	// Tracks the muzzle flash of an actor that just fired.
 	// Returns true if muzzle flash is on.

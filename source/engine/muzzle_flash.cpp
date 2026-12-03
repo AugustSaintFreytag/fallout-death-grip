@@ -56,6 +56,12 @@ namespace sdg::engine {
 		return Field<float>(muzzleFlash, kMuzzleFlash_Clock);
 	}
 
+	// Sets the countdown timer of a muzzle flash.
+	void SetMuzzleFlashClock(void* muzzleFlash, float seconds) {
+		// Engine sets timer to 0.1 s after a flash ends. MuzzleFlash::Enable (EXE 0x9BB690) ignores shots until timer reaches 0.
+		Field<float>(muzzleFlash, kMuzzleFlash_Clock) = seconds;
+	}
+
 	// Advances a muzzle flash by the given game seconds.
 	//
 	// Thread: Main
