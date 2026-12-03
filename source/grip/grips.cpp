@@ -98,14 +98,20 @@ namespace sdg::grip {
 				shotAim = &barrelAim;
 			}
 
+			// Cooldown from a shot fired just before death would swallow first muzzle flash.
+			// Later shots of a burst keep engine pacing, fast guns flash every other round.
+			if (grip.numberOfShotsFired == 0) {
+				ReadyMuzzleFlash(actor);
+			}
+
 			const int numberOfProjectiles = hooks::FireWeapon(actor, grip.weapon, shotAim);
-			TrackMuzzleFlash(actor);
+			const bool showsMuzzleFlash = TrackMuzzleFlash(actor);
 
 			++grip.numberOfShotsFired;
 			grip.lastShotTime = grip.elapsed;
 
 			if (config::IsGripLoggingEnabled()) {
-				SDG_LOG("Grip %08X: Shot %d/%d at %.2f s, %d projectiles, along barrel %d.", grip.actorId, grip.numberOfShotsFired, grip.discharge.numberOfShots, grip.elapsed, numberOfProjectiles, aimsAlongBarrel);
+				SDG_LOG("Grip %08X: Shot %d/%d at %.2f s, %d projectiles, along barrel %d, muzzle flash %d.", grip.actorId, grip.numberOfShotsFired, grip.discharge.numberOfShots, grip.elapsed, numberOfProjectiles, aimsAlongBarrel, showsMuzzleFlash);
 			}
 		}
 
