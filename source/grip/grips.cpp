@@ -9,6 +9,7 @@
 #include "engine/weapons.h"
 #include "grip/barrel_aim.h"
 #include "grip/discharge.h"
+#include "grip/loot_condition.h"
 #include "grip/muzzle_flashes.h"
 #include "grip/separation.h"
 #include "hooks/drop_hooks.h"
@@ -196,6 +197,7 @@ namespace sdg::grip {
 			// The hand velocity must be read before dropping while weapon model is still connected to hand.
 			const std::optional<engine::BodyVelocity> handVelocity = GetHandVelocity(actor);
 			void* droppedWeapon = hooks::DropGrippedWeapon(actor);
+			ApplyLootCondition(actor, droppedWeapon);
 			SeparateFromBody(actor, droppedWeapon, handVelocity);
 
 			if (logGrips) {

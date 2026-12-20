@@ -88,6 +88,10 @@ namespace sdg::config {
 			fixes.fixMissingWeaponNodes = ReadBool(iniPath, "Fixes", "bFixMissingWeaponNodes", fixes.fixMissingWeaponNodes);
 		}
 
+		void LoadCompatibility(const char* iniPath, CompatibilitySettings& compatibility) {
+			compatibility.famineLootCondition = ReadBool(iniPath, "Compatibility", "bFamineLootCondition", compatibility.famineLootCondition);
+		}
+
 		void LoadDebug(const char* iniPath, DebugSettings& debug) {
 			const char* section = "Debug";
 
@@ -103,11 +107,9 @@ namespace sdg::config {
 			const DebugSettings& debug = settings.debug;
 
 			SDG_LOG("Config [Grip] bEnabled=%d bAlwaysDrop=%d bIncludeLaunchers=%d fMinDuration=%.2f fMaxDuration=%.2f fReleaseDelay=%.2f fSeparationTime=%.2f fDropNudge=%.1f", grip.enabled, grip.alwaysDrop, grip.includeLaunchers, grip.minDuration, grip.maxDuration, grip.releaseDelay, grip.separationTime, grip.dropNudge);
-
 			SDG_LOG("Config [Discharge] fChance=%.1f fMinFirstShotDelay=%.2f fMaxFirstShotDelay=%.2f iMinBurst=%d iMaxBurst=%d fExtraSpread=%.1f", discharge.chance, discharge.minFirstShotDelay, discharge.maxFirstShotDelay, discharge.minBurst, discharge.maxBurst, discharge.extraSpread);
-
 			SDG_LOG("Config [Fixes] bFixMissingWeaponNodes=%d", settings.fixes.fixMissingWeaponNodes);
-
+			SDG_LOG("Config [Compatibility] bFamineLootCondition=%d", settings.compatibility.famineLootCondition);
 			SDG_LOG("Config [Debug] bLogGrips=%d bLogShots=%d bForceDischarge=%d fFixedDuration=%.2f", debug.logGrips, debug.logShots, debug.forceDischarge, debug.fixedDuration);
 		}
 
@@ -122,10 +124,53 @@ namespace sdg::config {
 		LoadGrip(path, g_settings.grip);
 		LoadDischarge(path, g_settings.discharge);
 		LoadFixes(path, g_settings.fixes);
+		LoadCompatibility(path, g_settings.compatibility);
 		LoadDebug(path, g_settings.debug);
 
 		SDG_LOG("Config loaded from '%s'.", path);
 		LogSettings(g_settings);
+	}
+
+	// Reads loot condition settings from the Famine INI at the given path.
+	//
+	// Thread: Main
+	void LoadFamine(const std::string& famineIniPath) {
+		constexpr float kDefaultWeaponMultiplier = 0.33f;
+		constexpr float kExtremeModeMultiplier = 0.25f;
+
+		const char* path = famineIniPath.c_str();
+		LootConditionSettings& lootCondition = g_settings.lootCondition;
+
+		if (!g_settings.compatibility.famineLootCondition) {
+			lootCondition.enabled = false;
+			return;
+		}
+
+		// Without Famine, dropped weapons keep their condition.
+		if (GetFileAttributesA(path) == INVALID_FILE_ATTRIBUTES) {
+			lootCondition.enabled = false;
+			SDG_LOG("Config: No Famine INI at '%s', loot condition off.", path);
+
+			return;
+		}
+
+		lootCondition.enabled = ReadBool(path, "GENERAL", "bLowConditionLoot", true);
+
+		float weaponMultiplier = ReadFloat(path, "LOW CONDITION LOOT", "fWeaponConditionMultiplier", kDefaultWeaponMultiplier);
+
+		// Famine falls back to the default for a value out of range.
+		if (weaponMultiplier < 0.0f || weaponMultiplier > 1.0f) {
+			weaponMultiplier = kDefaultWeaponMultiplier;
+		}
+
+		// Famine scales the multiplier down further for loot of a dying actor in extreme mode.
+		if (ReadBool(path, "GENERAL", "bExtremeFamineMode", false)) {
+			weaponMultiplier *= kExtremeModeMultiplier;
+		}
+
+		lootCondition.weaponMultiplier = weaponMultiplier;
+
+		SDG_LOG("Config [Famine] bLowConditionLoot=%d weapon multiplier=%.3f", lootCondition.enabled, lootCondition.weaponMultiplier);
 	}
 
 	// Thread: Main
