@@ -30,6 +30,11 @@ namespace sdg::engine {
 		return Field<std::uint8_t>(form, kForm_TypeID);
 	}
 
+	// Returns true for a reference that AI must not take items from.
+	bool HasNoAIAcquireFlag(void* reference) {
+		return (Field<std::uint32_t>(reference, kForm_Flags) & kFormFlag_NoAIAcquire) != 0;
+	}
+
 	void* GetBaseForm(void* reference) {
 		if (!reference) {
 			return nullptr;
@@ -44,6 +49,21 @@ namespace sdg::engine {
 
 	void* GetPlayer() {
 		return mem::Global<void*>(kPlayerSingleton);
+	}
+
+	// Returns the condition of a reference in health points, or -1 for a reference without health.
+	float GetHealth(void* reference) {
+		using GetHealthFn = float(__thiscall*)(void* reference);
+
+		return reinterpret_cast<GetHealthFn>(kRefr_GetHealth)(reference);
+	}
+
+	// Sets the condition of an item reference in health points.
+	void SetHealth(void* reference, float health) {
+		using SetHealthFn = void(__thiscall*)(void* extraDataList, float health);
+
+		void* extraDataList = static_cast<std::uint8_t*>(reference) + kRefr_ExtraDataList;
+		reinterpret_cast<SetHealthFn>(kExtraDataList_SetHealth)(extraDataList, health);
 	}
 
 }

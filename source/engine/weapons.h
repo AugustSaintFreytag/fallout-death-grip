@@ -11,6 +11,7 @@ namespace sdg::engine {
 	bool HasProjectile(void* weapon);
 	bool IsFirearm(void* weapon, bool includeLaunchers);
 
+	float GetBaseHealth(void* weapon);
 	float GetFireRate(void* weapon);
 	float GetSpread(void* weapon);
 
