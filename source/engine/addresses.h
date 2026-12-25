@@ -86,28 +86,19 @@ namespace sdg::engine {
 
 	// TESForm
 	constexpr std::uintptr_t kForm_TypeID = 0x04;  // UInt8 (JIP)
-	constexpr std::uintptr_t kForm_Flags = 0x08;  // UInt32 (JIP)
 	constexpr std::uintptr_t kForm_RefID = 0x0C;  // UInt32 (JIP)
 
 	constexpr std::uint8_t kFormType_Weapon = 0x28;  // TESObjectWEAP (JIP)
 	constexpr std::uint8_t kFormType_Character = 0x3B;  // (JIP)
 	constexpr std::uint8_t kFormType_Creature = 0x3C;  // (JIP)
 
-	constexpr std::uint32_t kFormFlag_NoAIAcquire = 0x02000000;  // Reference flag No AI Acquire (Famine)
-
 	// TESObjectREFR
 	constexpr std::uintptr_t kRefr_BaseForm = 0x20;  // TESForm* (JIP)
 	constexpr std::uintptr_t kRefr_Position = 0x30;  // NiVector3 (JIP)
-	constexpr std::uintptr_t kRefr_ExtraDataList = 0x44;  // ExtraDataList (JIP)
-	constexpr std::uintptr_t kRefr_GetHealth = 0x568AD0;  // float __thiscall(), extra health or base health, -1 without health (EXE)
-
-	// ExtraDataList
-	constexpr std::uintptr_t kExtraDataList_SetHealth = 0x419970;  // void __thiscall(float health), adds ExtraHealth if missing (EXE: ret 4)
 
 	// Actor
 	constexpr std::uintptr_t kActor_BaseProcess = 0x68;  // BaseProcess* (JIP)
 	constexpr std::uintptr_t kActor_LifeState = 0x108;  // UInt32, 1 = dying, 2 = dead (JIP)
-	constexpr std::uintptr_t kActor_IsPlayerTeammate = 0x18D;  // UInt8 (JIP; EXE 0x566950)
 	constexpr std::uintptr_t kActorVtbl_GetProjectileNode = 0x20C;  // NiNode* __thiscall() (JIP; EXE)
 	constexpr std::uintptr_t kActorVtbl_GetBipedAnim = 0x1E8;  // BipedAnim* __thiscall(), Character only (JIP; EXE)
 
@@ -137,7 +128,6 @@ namespace sdg::engine {
 	constexpr std::uintptr_t kEntry_Form = 0x08;  // TESForm* (JIP; EXE 0x44DDC0)
 
 	// TESObjectWEAP
-	constexpr std::uintptr_t kWeapon_BaseHealth = 0x098;  // UInt32, TESHealthForm at 0x94 (EXE)
 	constexpr std::uintptr_t kWeapon_Type = 0x0F4;  // UInt8 (JIP)
 	constexpr std::uintptr_t kWeapon_Flags1 = 0x100;  // UInt8 (JIP)
 	constexpr std::uintptr_t kWeapon_MinSpread = 0x104;  // float, degrees (JIP)

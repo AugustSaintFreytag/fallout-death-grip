@@ -88,7 +88,6 @@ extern "C" {
 		}
 
 		sdg::config::Load(runtimeDirectory + "Data\\NVSE\\Plugins\\SaintsDeathGrip.ini");
-		sdg::config::LoadFamine(runtimeDirectory + "Data\\config\\Famine.ini");
 
 		// A failed hook is logged and the rest of the plugin still loads.
 		if (!sdg::fixes::InstallWeaponNodeFix()) {

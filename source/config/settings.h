@@ -73,24 +73,6 @@ namespace sdg::config {
 		bool fixMissingWeaponNodes = true;
 	};
 
-	// Compatibility
-
-	struct CompatibilitySettings {
-		// Lowers condition of weapons dropped after a death grip like Famine does for loot.
-		// Reads multiplier from Famine settings (`config\Famine.ini`), off without Famine.
-		bool famineLootCondition = true;
-	};
-
-	// Loot Condition
-
-	struct LootConditionSettings {
-		// Lowers condition of weapons dropped after a death grip, as Famine does for loot.
-		bool enabled = false;
-
-		// Multiplier for condition of a dropped weapon, 0-1.
-		float weaponMultiplier = 0.33f;
-	};
-
 	// Debug
 
 	struct DebugSettings {
@@ -113,16 +95,12 @@ namespace sdg::config {
 		GripSettings grip;
 		DischargeSettings discharge;
 		FixSettings fixes;
-		CompatibilitySettings compatibility;
-		LootConditionSettings lootCondition;
 		DebugSettings debug;
 	};
 
 	// Access
 
 	void Load(const std::string& iniPath);
-
-	void LoadFamine(const std::string& famineIniPath);
 
 	const Settings& Get();
 
