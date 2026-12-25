@@ -1,6 +1,7 @@
 #include "grip/discharge.h"
 
 #include "config/settings.h"
+#include "grip/discharge_roll.h"
 #include "engine/weapons.h"
 #include "utils/random.h"
 
@@ -29,39 +30,17 @@ namespace sdg::grip {
 			return std::clamp(1.0f / fireRate, kMinInterval, kMaxInterval);
 		}
 
-		// Rolls whether a gripped gun fires.
-		// Returns true if gun fires, with decision set to outcome of roll.
-		bool RollDischarge(const char*& decision) {
-			const config::Settings& settings = config::Get();
-
-			if (settings.debug.forceDischarge) {
-				decision = "forced";
-
-				return true;
-			}
-
-			if (!random::RollChance(settings.discharge.chance)) {
-				decision = "chance failed";
-
-				return false;
-			}
-
-			decision = "chance passed";
-
-			return true;
-		}
-
 	}
 
-	// Plans the shots a gripped gun fires, by weapon type.
+	// Plans the shots a gripped gun fires in a situation, by weapon type.
 	// Returns a plan without shots if the roll fails.
 	//
 	// Thread: Main
-	Discharge PlanDischarge(void* weapon) {
+	Discharge PlanDischarge(void* weapon, DischargeSituation situation) {
 		const config::DischargeSettings& settings = config::Get().discharge;
 		Discharge discharge;
 
-		if (!RollDischarge(discharge.decision)) {
+		if (!RollDischarge(situation, discharge.decision)) {
 			return discharge;
 		}
 
