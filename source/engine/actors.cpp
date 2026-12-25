@@ -23,10 +23,6 @@ namespace sdg::engine {
 		return lifeState == kLifeState_Dying || lifeState == kLifeState_Dead;
 	}
 
-	bool IsPlayerTeammate(void* actor) {
-		return Field<std::uint8_t>(actor, kActor_IsPlayerTeammate) != 0;
-	}
-
 	void* GetProcess(void* actor) {
 		return Field<void*>(actor, kActor_BaseProcess);
 	}

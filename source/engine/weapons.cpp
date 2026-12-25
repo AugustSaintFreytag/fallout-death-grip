@@ -45,11 +45,6 @@ namespace sdg::engine {
 		return weaponType >= kWeaponType_OneHandPistol && weaponType <= lastFirearmType && HasProjectile(weapon);
 	}
 
-	// Returns the full condition of a weapon in health points.
-	float GetBaseHealth(void* weapon) {
-		return static_cast<float>(Field<std::uint32_t>(weapon, kWeapon_BaseHealth));
-	}
-
 	// Returns the fire rate of a weapon in shots per second.
 	float GetFireRate(void* weapon) {
 		return Field<float>(weapon, kWeapon_FireRate);

@@ -30,7 +30,6 @@ add_library(SaintsDeathGrip SHARED
 	source/grip/discharge.cpp
 	source/grip/discharge_roll.cpp
 	source/grip/grips.cpp
-	source/grip/loot_condition.cpp
 	source/grip/muzzle_flashes.cpp
 	source/grip/separation.cpp
 

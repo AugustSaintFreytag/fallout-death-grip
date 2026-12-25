@@ -11,13 +11,8 @@ namespace sdg::engine {
 	std::uint32_t GetFormID(void* form);
 	std::uint8_t GetFormType(void* form);
 
-	bool HasNoAIAcquireFlag(void* reference);
-
 	void* GetBaseForm(void* reference);
 	Vector3 GetPosition(void* reference);
 	void* GetPlayer();
-
-	float GetHealth(void* reference);
-	void SetHealth(void* reference, float health);
 
 }
