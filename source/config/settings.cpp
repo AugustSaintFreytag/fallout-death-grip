@@ -72,6 +72,8 @@ namespace sdg::config {
 			const char* section = "Discharge";
 
 			discharge.chance = ReadPercent(iniPath, section, "fChance", discharge.chance);
+			discharge.chanceInKillCam = ReadPercent(iniPath, section, "fChanceInKillCam", discharge.chanceInKillCam);
+			discharge.chanceInVATS = ReadPercent(iniPath, section, "fChanceInVATS", discharge.chanceInVATS);
 			ReadSecondsRange(iniPath, section, "fMinFirstShotDelay", "fMaxFirstShotDelay", discharge.minFirstShotDelay, discharge.maxFirstShotDelay);
 
 			discharge.minBurst = std::clamp(ReadInt(iniPath, section, "iMinBurst", discharge.minBurst), 1, 60);
@@ -107,7 +109,7 @@ namespace sdg::config {
 			const DebugSettings& debug = settings.debug;
 
 			SDG_LOG("Config [Grip] bEnabled=%d bAlwaysDrop=%d bIncludeLaunchers=%d fMinDuration=%.2f fMaxDuration=%.2f fReleaseDelay=%.2f fSeparationTime=%.2f fDropNudge=%.1f", grip.enabled, grip.alwaysDrop, grip.includeLaunchers, grip.minDuration, grip.maxDuration, grip.releaseDelay, grip.separationTime, grip.dropNudge);
-			SDG_LOG("Config [Discharge] fChance=%.1f fMinFirstShotDelay=%.2f fMaxFirstShotDelay=%.2f iMinBurst=%d iMaxBurst=%d fExtraSpread=%.1f", discharge.chance, discharge.minFirstShotDelay, discharge.maxFirstShotDelay, discharge.minBurst, discharge.maxBurst, discharge.extraSpread);
+			SDG_LOG("Config [Discharge] fChance=%.1f fChanceInKillCam=%.1f fChanceInVATS=%.1f fMinFirstShotDelay=%.2f fMaxFirstShotDelay=%.2f iMinBurst=%d iMaxBurst=%d fExtraSpread=%.1f", discharge.chance, discharge.chanceInKillCam, discharge.chanceInVATS, discharge.minFirstShotDelay, discharge.maxFirstShotDelay, discharge.minBurst, discharge.maxBurst, discharge.extraSpread);
 			SDG_LOG("Config [Fixes] bFixMissingWeaponNodes=%d", settings.fixes.fixMissingWeaponNodes);
 			SDG_LOG("Config [Compatibility] bFamineLootCondition=%d", settings.compatibility.famineLootCondition);
 			SDG_LOG("Config [Debug] bLogGrips=%d bLogShots=%d bForceDischarge=%d fFixedDuration=%.2f", debug.logGrips, debug.logShots, debug.forceDischarge, debug.fixedDuration);

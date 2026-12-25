@@ -1,5 +1,7 @@
 #pragma once
 
+#include "grip/discharge_roll.h"
+
 namespace sdg::grip {
 
 	// Plan of the shots a gripped gun fires, with times in game seconds since death.
@@ -10,6 +12,6 @@ namespace sdg::grip {
 		const char* decision = "";  // Outcome of discharge roll
 	};
 
-	Discharge PlanDischarge(void* weapon);
+	Discharge PlanDischarge(void* weapon, DischargeSituation situation);
 
 }

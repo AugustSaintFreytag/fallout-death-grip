@@ -68,6 +68,22 @@ namespace sdg::engine {
 	// `jb` (72 17) in Actor::Kill, the iDeathDropWeaponChance roll. (ST, ID; EXE)
 	constexpr std::uintptr_t kKill_DropChanceJump = 0x89F1E0;
 
+	// Kill Cam and VATS
+
+	// VATS state object. (EXE: mode getter 0x44DDC0 reads +0x08, used by Actor::Kill)
+	constexpr std::uintptr_t kVATS = 0x11F2250;
+	constexpr std::uintptr_t kVATS_Mode = 0x08;  // UInt32, 0 = off, 4 = playback (EXE)
+	constexpr std::uint32_t kVATSMode_Playback = 4;
+
+	// float, seconds left of the player's slow motion camera, above 0 while it runs. (EXE: PlayerCharacter::IsInSlowMo 0x7D1360)
+	constexpr std::uintptr_t kPlayer_SlowMotionTimer = 0xE18;
+
+	// void __thiscall PlayerCharacter::SetSlowMotionCamera(Actor* target, float seconds, bool isKillShot, int limb), ret 0x10. Starts the kill cam. (EXE)
+	constexpr std::uintptr_t kPlayer_SetSlowMotionCamera = 0x93E530;
+
+	// Call to PlayerCharacter::SetSlowMotionCamera at the end of Actor::Kill, the only caller. (EXE)
+	constexpr std::uintptr_t kKill_SlowMotionCameraCall = 0x89F419;
+
 	// TESForm
 	constexpr std::uintptr_t kForm_TypeID = 0x04;  // UInt8 (JIP)
 	constexpr std::uintptr_t kForm_Flags = 0x08;  // UInt32 (JIP)

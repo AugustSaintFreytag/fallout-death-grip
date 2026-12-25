@@ -40,8 +40,14 @@ namespace sdg::config {
 	// Discharge
 	
 	struct DischargeSettings {
-		// Chance for an actor to fire a weapon in a death grip, 0-100.
+		// Chance for an actor to death grip fire, global, 0-100%.
 		float chance = 35.0f;
+
+		// Chance for an actor killed in a killcam to death grip fire, 0-100%.
+		float chanceInKillCam = 100.0f;
+
+		// Chance for an actor killed in VATS to death grip fire, 0-100%.
+		float chanceInVATS = 100.0f;
 
 		// Minimum time after death to start firing when death gripping, in seconds.
 		float minFirstShotDelay = 0.05f;
