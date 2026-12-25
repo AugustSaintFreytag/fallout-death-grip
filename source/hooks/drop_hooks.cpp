@@ -2,6 +2,7 @@
 
 #include "config/settings.h"
 #include "engine/addresses.h"
+#include "engine/game_time.h"
 #include "grip/grips.h"
 #include "utils/log.h"
 #include "utils/memory.h"
@@ -17,11 +18,13 @@ namespace sdg::hooks {
 		using TryDropWeaponFn = void(__thiscall*)(void* actor);
 		using IsWeaponOutFn = bool(__thiscall*)(void* actor);
 		using AddDroppedItemFn = void(__cdecl*)(void* actor, void* droppedRef);
+		using SetSlowMotionCameraFn = void(__thiscall*)(void* player, void* target, float seconds, int isKillShot, int limb);
 
 		// Previous call targets of the redirected calls.
 		TryDropWeaponFn g_tryDropWeapon = nullptr;
 		IsWeaponOutFn g_isWeaponOut = nullptr;
 		AddDroppedItemFn g_addDroppedItem = nullptr;
+		SetSlowMotionCameraFn g_setSlowMotionCamera = nullptr;
 
 		// Actor whose gripped weapon is being dropped.
 		//
@@ -49,6 +52,18 @@ namespace sdg::hooks {
 
 			if (actor == g_grippedActor) {
 				g_droppedWeapon = droppedRef;
+			}
+		}
+
+		// Plans the discharge of the killed actor again if the kill started the slow motion camera.
+		void __fastcall Hook_KillSetSlowMotionCamera(void* player, void*, void* target, float seconds, int isKillShot, int limb) {
+			const float timerBefore = engine::GetSlowMotionTimer();
+
+			g_setSlowMotionCamera(player, target, seconds, isKillShot, limb);
+
+			// If the timer started running, the engine did not bail out (setting off, cooldown, VATS).
+			if (threads::IsMainThread() && timerBefore <= 0.0f && engine::GetSlowMotionTimer() > 0.0f) {
+				grip::ReplanDischarge(target, grip::DischargeSituation::KillCam);
 			}
 		}
 
@@ -125,6 +140,8 @@ namespace sdg::hooks {
 		bool installed = RedirectCallChained(engine::kTryDrop_IsWeaponOutCall, reinterpret_cast<void*>(&Hook_TryDropIsWeaponOut), engine::kActor_IsWeaponOut, g_isWeaponOut, "Actor::TryDropWeapon weapon out check");
 
 		installed &= RedirectCallChained(engine::kTryDrop_AddDroppedItemCall, reinterpret_cast<void*>(&Hook_TryDropAddDroppedItem), engine::kActor_AddDroppedItem, g_addDroppedItem, "Actor::TryDropWeapon dropped item");
+
+		installed &= RedirectCallChained(engine::kKill_SlowMotionCameraCall, reinterpret_cast<void*>(&Hook_KillSetSlowMotionCamera), engine::kPlayer_SetSlowMotionCamera, g_setSlowMotionCamera, "Actor::Kill slow motion camera");
 
 		if (!settings.alwaysDrop) {
 			return installed;

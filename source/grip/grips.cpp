@@ -70,12 +70,12 @@ namespace sdg::grip {
 			return engine::IsFirearm(weapon, config::Get().grip.includeLaunchers);
 		}
 
-		Grip CreateGrip(void* actor, void* weapon) {
+		Grip CreateGrip(void* actor, void* weapon, DischargeSituation situation) {
 			Grip grip;
 			grip.actorId = engine::GetFormID(actor);
 			grip.weapon = weapon;
 			grip.holdDuration = RollHoldDuration();
-			grip.discharge = PlanDischarge(weapon);
+			grip.discharge = PlanDischarge(weapon, situation);
 
 			if (config::IsGripLoggingEnabled()) {
 				SDG_LOG("Death %08X: Grip on weapon %08X for %.2f s, %d shots from %.2f s every %.3f s (automatic %d, fire rate %.2f, %s).", grip.actorId, engine::GetFormID(weapon), grip.holdDuration, grip.discharge.numberOfShots, grip.discharge.firstShotTime, grip.discharge.interval, engine::IsAutomatic(weapon), engine::GetFireRate(weapon), grip.discharge.decision);
@@ -230,9 +230,35 @@ namespace sdg::grip {
 			return true;
 		}
 
-		g_grips.push_back(CreateGrip(actor, weapon));
+		DischargeSituation situation = DischargeSituation::Standard;
+
+		if (engine::IsInVATSPlayback()) {
+			situation = DischargeSituation::VATS;
+		}
+
+		g_grips.push_back(CreateGrip(actor, weapon, situation));
 
 		return true;
+	}
+
+	// Plans the shots of the grip of an actor again for a situation, replacing the previous plan.
+	// Does nothing without a grip, or after the first shot.
+	//
+	// Thread: Main
+	void ReplanDischarge(void* actor, DischargeSituation situation) {
+		const std::uint32_t actorId = engine::GetFormID(actor);
+
+		const auto found = std::find_if(g_grips.begin(), g_grips.end(), [actorId](const Grip& grip) { return grip.actorId == actorId; });
+
+		if (found == g_grips.end() || found->numberOfShotsFired > 0) {
+			return;
+		}
+
+		found->discharge = PlanDischarge(found->weapon, situation);
+
+		if (config::IsGripLoggingEnabled()) {
+			SDG_LOG("Grip %08X: Discharge planned again, %d shots from %.2f s every %.3f s (%s).", found->actorId, found->discharge.numberOfShots, found->discharge.firstShotTime, found->discharge.interval, found->discharge.decision);
+		}
 	}
 
 	// Advances all grips by the game time of the last frame.
